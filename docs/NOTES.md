@@ -102,6 +102,14 @@ The work that grows with the length of the chat, and could be saved, was in find
    working set, 6 to 8 GiB, until other allocations failed. The engine now releases them after 256 MiB, and the minimum of free memory rose
    by about 1.2 GiB.
 
+## A picture that made the server read everything again
+
+A model can write a text in other tokens than the tokenizer makes of the same text. The next request then differs from the cache in the middle
+of an old answer. Qwen4 has a recurrent state that cannot be cut back at any place, so without an early enough checkpoint the server reads the
+whole chat again. The fork evens such places out, but it gave up when a picture followed later in the chat. Now the text is compared up to the
+picture, the picture is kept, and the comparison goes on behind it. In a made-up chat of 9400 tokens the request with the picture read 72 tokens
+in 0.9 s instead of 9490 in 15.8 s. In a real chat of 94600 tokens the full reading had taken 158 s; the fix was not measured at that length.
+
 ## A type that changed another kernel
 
 While tidying up, the kernel for answers declared a vector type of the same name as the kernel for prompts, but with 2-byte alignment. That

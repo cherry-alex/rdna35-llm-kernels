@@ -368,7 +368,7 @@ cp ../rdna35-llm-kernels/kernels/* ggml/src/ggml-cuda/
 
 This is the unchanged version of stew675's fork that the kernels were made for. It is fetched from my copy because `rdna-boosts` is
 rewritten with every update, so this version is no longer on it. On 26 December 2026 the patch also applied to the newest state of
-`rdna-boosts` (`980a905a3`), but I have not built that.
+`rdna-boosts` (`980a905a3`), but I have not built that, and the change of `tools/server/server-context.cpp` came later and was not tried there.
 
 There is a second patch for the older commit `56ec7dbf8` (`56ec7dbf8bde5876579d6d9ca58e823b46ba4641`). It connects only the kernels of the
 Gemma 4 group; the other files are then left unused.
@@ -429,7 +429,7 @@ and launches it. The smaller files contain both.
 | `indexer-score-butterfly` | Qwen4: block scores, answering | `indexer-score.cu` |
 
 - `patches/`: the lines that connect them to the fork. The one for `4d5c4245b` also contains the fix for the crash of Qwen4 on Windows, the
-  block lists and the release of table pages
+  block lists, the release of table pages and a fix for the server: a picture in a chat could make it read the whole chat again
 - `bench/`: the checks above
 - `results/`: raw numbers behind the tables
 - `docs/NOTES.md`: what helped, what did not, and why
