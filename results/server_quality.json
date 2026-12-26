@@ -1,0 +1,19 @@
+{
+ "variants": [
+  "base",
+  "both"
+ ],
+ "ubatch": [
+  768,
+  768
+ ],
+ "points": 150,
+ "counted": 120,
+ "mean_nll": [
+  1.7891,
+  1.696
+ ],
+ "nll_change": -0.0931,
+ "standard_error": 0.0778,
+ "same_first_choice": 118
+}

@@ -1,0 +1,464 @@
+{
+ "off": [
+  {
+   "story": {
+    "speed": 35.58,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "explanation": {
+    "speed": 35.39,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "JSON": {
+    "speed": 35.05,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "code edit": {
+    "speed": 35.17,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "long context": {
+    "speed": 32.15,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   }
+  },
+  {
+   "story": {
+    "speed": 35.63,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "explanation": {
+    "speed": 35.5,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "JSON": {
+    "speed": 35.04,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "code edit": {
+    "speed": 35.06,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "long context": {
+    "speed": 32.19,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   }
+  }
+ ],
+ "mtp-2": [
+  {
+   "story": {
+    "speed": 37.38,
+    "tokens": 200,
+    "drafted": 97,
+    "accepted": 0.722
+   },
+   "explanation": {
+    "speed": 38.42,
+    "tokens": 200,
+    "drafted": 115,
+    "accepted": 0.678
+   },
+   "JSON": {
+    "speed": 57.23,
+    "tokens": 200,
+    "drafted": 132,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 55.04,
+    "tokens": 200,
+    "drafted": 135,
+    "accepted": 0.956
+   },
+   "long context": {
+    "speed": 40.51,
+    "tokens": 200,
+    "drafted": 123,
+    "accepted": 0.846
+   }
+  },
+  {
+   "story": {
+    "speed": 37.38,
+    "tokens": 200,
+    "drafted": 97,
+    "accepted": 0.722
+   },
+   "explanation": {
+    "speed": 38.16,
+    "tokens": 200,
+    "drafted": 115,
+    "accepted": 0.678
+   },
+   "JSON": {
+    "speed": 57.02,
+    "tokens": 200,
+    "drafted": 132,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 55.13,
+    "tokens": 200,
+    "drafted": 135,
+    "accepted": 0.956
+   },
+   "long context": {
+    "speed": 40.44,
+    "tokens": 200,
+    "drafted": 123,
+    "accepted": 0.846
+   }
+  }
+ ],
+ "mtp-3": [
+  {
+   "story": {
+    "speed": 36.7,
+    "tokens": 200,
+    "drafted": 109,
+    "accepted": 0.679
+   },
+   "explanation": {
+    "speed": 38.39,
+    "tokens": 200,
+    "drafted": 127,
+    "accepted": 0.677
+   },
+   "JSON": {
+    "speed": 61.79,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 58.07,
+    "tokens": 200,
+    "drafted": 154,
+    "accepted": 0.935
+   },
+   "long context": {
+    "speed": 39.41,
+    "tokens": 200,
+    "drafted": 141,
+    "accepted": 0.78
+   }
+  },
+  {
+   "story": {
+    "speed": 37.02,
+    "tokens": 200,
+    "drafted": 109,
+    "accepted": 0.679
+   },
+   "explanation": {
+    "speed": 38.43,
+    "tokens": 200,
+    "drafted": 127,
+    "accepted": 0.677
+   },
+   "JSON": {
+    "speed": 61.84,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 57.35,
+    "tokens": 200,
+    "drafted": 154,
+    "accepted": 0.935
+   },
+   "long context": {
+    "speed": 39.46,
+    "tokens": 200,
+    "drafted": 141,
+    "accepted": 0.78
+   }
+  }
+ ],
+ "mtp-3-any": [
+  {
+   "story": {
+    "speed": 33.59,
+    "tokens": 200,
+    "drafted": 282,
+    "accepted": 0.369
+   },
+   "explanation": {
+    "speed": 33.04,
+    "tokens": 200,
+    "drafted": 285,
+    "accepted": 0.361
+   },
+   "JSON": {
+    "speed": 61.56,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 57.99,
+    "tokens": 200,
+    "drafted": 159,
+    "accepted": 0.912
+   },
+   "long context": {
+    "speed": 38.45,
+    "tokens": 200,
+    "drafted": 218,
+    "accepted": 0.578
+   }
+  },
+  {
+   "story": {
+    "speed": 33.45,
+    "tokens": 200,
+    "drafted": 282,
+    "accepted": 0.369
+   },
+   "explanation": {
+    "speed": 32.93,
+    "tokens": 200,
+    "drafted": 285,
+    "accepted": 0.361
+   },
+   "JSON": {
+    "speed": 61.94,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 58.21,
+    "tokens": 200,
+    "drafted": 159,
+    "accepted": 0.912
+   },
+   "long context": {
+    "speed": 38.11,
+    "tokens": 200,
+    "drafted": 218,
+    "accepted": 0.578
+   }
+  }
+ ],
+ "mtp-5": [
+  {
+   "story": {
+    "speed": 36.0,
+    "tokens": 200,
+    "drafted": 119,
+    "accepted": 0.622
+   },
+   "explanation": {
+    "speed": 37.49,
+    "tokens": 200,
+    "drafted": 139,
+    "accepted": 0.633
+   },
+   "JSON": {
+    "speed": 66.05,
+    "tokens": 200,
+    "drafted": 165,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 59.99,
+    "tokens": 200,
+    "drafted": 175,
+    "accepted": 0.909
+   },
+   "long context": {
+    "speed": 39.31,
+    "tokens": 200,
+    "drafted": 156,
+    "accepted": 0.756
+   }
+  },
+  {
+   "story": {
+    "speed": 35.74,
+    "tokens": 200,
+    "drafted": 119,
+    "accepted": 0.622
+   },
+   "explanation": {
+    "speed": 37.43,
+    "tokens": 200,
+    "drafted": 139,
+    "accepted": 0.633
+   },
+   "JSON": {
+    "speed": 66.08,
+    "tokens": 200,
+    "drafted": 165,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 59.74,
+    "tokens": 200,
+    "drafted": 175,
+    "accepted": 0.909
+   },
+   "long context": {
+    "speed": 39.36,
+    "tokens": 200,
+    "drafted": 156,
+    "accepted": 0.756
+   }
+  }
+ ],
+ "ngram": [
+  {
+   "story": {
+    "speed": 35.5,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "explanation": {
+    "speed": 35.42,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "JSON": {
+    "speed": 35.04,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "code edit": {
+    "speed": 49.34,
+    "tokens": 200,
+    "drafted": 64,
+    "accepted": 1.0
+   },
+   "long context": {
+    "speed": 32.04,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   }
+  },
+  {
+   "story": {
+    "speed": 35.1,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "explanation": {
+    "speed": 35.46,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "JSON": {
+    "speed": 35.15,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   },
+   "code edit": {
+    "speed": 49.41,
+    "tokens": 200,
+    "drafted": 64,
+    "accepted": 1.0
+   },
+   "long context": {
+    "speed": 32.17,
+    "tokens": 200,
+    "drafted": 0,
+    "accepted": null
+   }
+  }
+ ],
+ "mtp-3+ngram": [
+  {
+   "story": {
+    "speed": 36.68,
+    "tokens": 200,
+    "drafted": 109,
+    "accepted": 0.679
+   },
+   "explanation": {
+    "speed": 38.3,
+    "tokens": 200,
+    "drafted": 127,
+    "accepted": 0.677
+   },
+   "JSON": {
+    "speed": 61.9,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 74.58,
+    "tokens": 200,
+    "drafted": 173,
+    "accepted": 0.913
+   },
+   "long context": {
+    "speed": 39.36,
+    "tokens": 200,
+    "drafted": 141,
+    "accepted": 0.78
+   }
+  },
+  {
+   "story": {
+    "speed": 36.85,
+    "tokens": 200,
+    "drafted": 109,
+    "accepted": 0.679
+   },
+   "explanation": {
+    "speed": 38.43,
+    "tokens": 200,
+    "drafted": 127,
+    "accepted": 0.677
+   },
+   "JSON": {
+    "speed": 61.3,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 74.84,
+    "tokens": 200,
+    "drafted": 173,
+    "accepted": 0.913
+   },
+   "long context": {
+    "speed": 39.23,
+    "tokens": 200,
+    "drafted": 141,
+    "accepted": 0.78
+   }
+  }
+ ]
+}

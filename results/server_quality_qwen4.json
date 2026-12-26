@@ -1,0 +1,46 @@
+[
+ {
+  "variants": [
+   "base",
+   "all"
+  ],
+  "ubatch": [
+   2048,
+   2048
+  ],
+  "first": 3000,
+  "step": 500,
+  "points": 50,
+  "counted": 49,
+  "mean_nll": [
+   0.4978,
+   0.495
+  ],
+  "nll_change": -0.0029,
+  "standard_error": 0.0202,
+  "identical": 0,
+  "same_first_choice": 49
+ },
+ {
+  "variants": [
+   "without-exact",
+   "all"
+  ],
+  "ubatch": [
+   2048,
+   2048
+  ],
+  "first": 3000,
+  "step": 500,
+  "points": 50,
+  "counted": 49,
+  "mean_nll": [
+   0.495,
+   0.495
+  ],
+  "nll_change": 0.0,
+  "standard_error": 0.0,
+  "identical": 50,
+  "same_first_choice": 50
+ }
+]

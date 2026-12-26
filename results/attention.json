@@ -1,0 +1,120 @@
+{
+ "resources": {
+  "256": {
+   "vgprs": 256,
+   "scratch_bytes": 32,
+   "lds_bytes": 32768
+  },
+  "512": {
+   "vgprs": 256,
+   "scratch_bytes": 32,
+   "lds_bytes": 65536
+  }
+ },
+ "cases": [
+  {
+   "dim": 256,
+   "rows": 764,
+   "cells": 768,
+   "mask": "swa",
+   "ms": 0.732,
+   "rel_error": 0.00038
+  },
+  {
+   "dim": 256,
+   "rows": 764,
+   "cells": 1792,
+   "mask": "swa",
+   "ms": 1.525,
+   "rel_error": 0.00041
+  },
+  {
+   "dim": 256,
+   "rows": 764,
+   "cells": 1792,
+   "mask": "ring",
+   "ms": 1.491,
+   "rel_error": 0.00041
+  },
+  {
+   "dim": 256,
+   "rows": 296,
+   "cells": 512,
+   "mask": "swa",
+   "ms": 0.391,
+   "rel_error": 0.0004
+  },
+  {
+   "dim": 256,
+   "rows": 97,
+   "cells": 256,
+   "mask": "swa",
+   "ms": 0.187,
+   "rel_error": 0.00041
+  },
+  {
+   "dim": 256,
+   "rows": 40,
+   "cells": 1792,
+   "mask": "ring",
+   "ms": 0.277,
+   "rel_error": 0.00043
+  },
+  {
+   "dim": 256,
+   "rows": 20,
+   "cells": 1792,
+   "mask": "ring",
+   "ms": 0.251,
+   "rel_error": 0.00044
+  },
+  {
+   "dim": 512,
+   "rows": 764,
+   "cells": 768,
+   "mask": "causal",
+   "ms": 2.015,
+   "rel_error": 0.00036
+  },
+  {
+   "dim": 512,
+   "rows": 764,
+   "cells": 6144,
+   "mask": "causal",
+   "ms": 20.702,
+   "rel_error": 0.00041
+  },
+  {
+   "dim": 512,
+   "rows": 764,
+   "cells": 6144,
+   "mask": "ring",
+   "ms": 4.446,
+   "rel_error": 0.0004
+  },
+  {
+   "dim": 512,
+   "rows": 296,
+   "cells": 512,
+   "mask": "causal",
+   "ms": 0.871,
+   "rel_error": 0.0004
+  },
+  {
+   "dim": 512,
+   "rows": 97,
+   "cells": 4096,
+   "mask": "causal",
+   "ms": 2.581,
+   "rel_error": 0.0004
+  },
+  {
+   "dim": 512,
+   "rows": 20,
+   "cells": 6144,
+   "mask": "ring",
+   "ms": 0.439,
+   "rel_error": 0.0004
+  }
+ ]
+}

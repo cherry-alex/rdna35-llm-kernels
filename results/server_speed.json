@@ -1,0 +1,56 @@
+{
+ "base": [
+  {
+   "prefill 100": 359.41,
+   "prefill 500": 596.82,
+   "prefill 2048": 645.82,
+   "decode": 34.82,
+   "prefill 12288": 546.46,
+   "decode after 12288": 31.19
+  },
+  {
+   "prefill 100": 365.98,
+   "prefill 500": 593.14,
+   "prefill 2048": 644.27,
+   "decode": 34.82,
+   "prefill 12288": 542.65,
+   "decode after 12288": 31.34
+  }
+ ],
+ "moe": [
+  {
+   "prefill 100": 384.72,
+   "prefill 500": 702.4,
+   "prefill 2048": 727.37,
+   "decode": 34.87,
+   "prefill 12288": 597.12,
+   "decode after 12288": 31.32
+  },
+  {
+   "prefill 100": 390.03,
+   "prefill 500": 699.73,
+   "prefill 2048": 726.42,
+   "decode": 34.98,
+   "prefill 12288": 595.57,
+   "decode after 12288": 31.45
+  }
+ ],
+ "both": [
+  {
+   "prefill 100": 405.27,
+   "prefill 500": 755.51,
+   "prefill 2048": 837.03,
+   "decode": 34.84,
+   "prefill 12288": 774.47,
+   "decode after 12288": 30.76
+  },
+  {
+   "prefill 100": 400.24,
+   "prefill 500": 757.48,
+   "prefill 2048": 834.15,
+   "decode": 34.84,
+   "prefill 12288": 774.29,
+   "decode after 12288": 31.17
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "mtp-2": [
+  {
+   "story": {
+    "speed": 34.15,
+    "tokens": 200,
+    "drafted": 129,
+    "accepted": 0.62
+   },
+   "explanation": {
+    "speed": 35.8,
+    "tokens": 200,
+    "drafted": 145,
+    "accepted": 0.628
+   },
+   "JSON": {
+    "speed": 52.0,
+    "tokens": 200,
+    "drafted": 132,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 49.81,
+    "tokens": 200,
+    "drafted": 136,
+    "accepted": 0.949
+   },
+   "long context": {
+    "speed": 38.46,
+    "tokens": 200,
+    "drafted": 137,
+    "accepted": 0.81
+   }
+  },
+  {
+   "story": {
+    "speed": 34.15,
+    "tokens": 200,
+    "drafted": 129,
+    "accepted": 0.62
+   },
+   "explanation": {
+    "speed": 35.69,
+    "tokens": 200,
+    "drafted": 145,
+    "accepted": 0.628
+   },
+   "JSON": {
+    "speed": 51.85,
+    "tokens": 200,
+    "drafted": 132,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 49.75,
+    "tokens": 200,
+    "drafted": 136,
+    "accepted": 0.949
+   },
+   "long context": {
+    "speed": 38.33,
+    "tokens": 200,
+    "drafted": 137,
+    "accepted": 0.81
+   }
+  }
+ ],
+ "mtp-3": [
+  {
+   "story": {
+    "speed": 32.92,
+    "tokens": 200,
+    "drafted": 153,
+    "accepted": 0.569
+   },
+   "explanation": {
+    "speed": 34.39,
+    "tokens": 200,
+    "drafted": 174,
+    "accepted": 0.575
+   },
+   "JSON": {
+    "speed": 55.25,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 51.46,
+    "tokens": 200,
+    "drafted": 155,
+    "accepted": 0.929
+   },
+   "long context": {
+    "speed": 36.51,
+    "tokens": 200,
+    "drafted": 164,
+    "accepted": 0.732
+   }
+  },
+  {
+   "story": {
+    "speed": 33.13,
+    "tokens": 200,
+    "drafted": 153,
+    "accepted": 0.569
+   },
+   "explanation": {
+    "speed": 34.25,
+    "tokens": 200,
+    "drafted": 174,
+    "accepted": 0.575
+   },
+   "JSON": {
+    "speed": 55.61,
+    "tokens": 200,
+    "drafted": 149,
+    "accepted": 1.0
+   },
+   "code edit": {
+    "speed": 51.61,
+    "tokens": 200,
+    "drafted": 155,
+    "accepted": 0.929
+   },
+   "long context": {
+    "speed": 36.67,
+    "tokens": 200,
+    "drafted": 164,
+    "accepted": 0.732
+   }
+  }
+ ]
+}

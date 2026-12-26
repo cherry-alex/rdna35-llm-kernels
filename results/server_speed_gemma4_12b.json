@@ -1,0 +1,22 @@
+{
+ "base": [
+  {
+   "prefill 100": 254.25,
+   "prefill 500": 331.33,
+   "prefill 2048": 325.16,
+   "decode": 12.5,
+   "prefill 12288": 276.9,
+   "decode after 12288": 11.83
+  }
+ ],
+ "attention": [
+  {
+   "prefill 100": 265.4,
+   "prefill 500": 350.14,
+   "prefill 2048": 358.14,
+   "decode": 12.42,
+   "prefill 12288": 333.04,
+   "decode after 12288": 11.56
+  }
+ ]
+}

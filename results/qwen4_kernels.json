@@ -1,0 +1,533 @@
+{
+ "resources": {
+  "moe_pair_gemm_kernel<0, 1>": {
+   "vgprs": 190,
+   "scratch_bytes": 0,
+   "lds_bytes": 4096
+  },
+  "moe_pair_gemm_kernel<0, 2>": {
+   "vgprs": 224,
+   "scratch_bytes": 0,
+   "lds_bytes": 4096
+  },
+  "moe_pair_gemm_kernel<0, 3>": {
+   "vgprs": 229,
+   "scratch_bytes": 0,
+   "lds_bytes": 4096
+  },
+  "moe_pair_gemm_kernel<0, 4>": {
+   "vgprs": 233,
+   "scratch_bytes": 0,
+   "lds_bytes": 4096
+  },
+  "hc_cn_kernel<16>": {
+   "vgprs": 82,
+   "scratch_bytes": 0,
+   "lds_bytes": 0
+  },
+  "hc_down_kernel": {
+   "vgprs": 231,
+   "scratch_bytes": 0,
+   "lds_bytes": 21760
+  },
+  "hc_gate_kernel": {
+   "vgprs": 228,
+   "scratch_bytes": 0,
+   "lds_bytes": 0
+  },
+  "moe_few_gate_up_kernel<0>": {
+   "vgprs": 80,
+   "scratch_bytes": 0,
+   "lds_bytes": 2560
+  },
+  "moe_few_gate_up_kernel<1>": {
+   "vgprs": 83,
+   "scratch_bytes": 0,
+   "lds_bytes": 2560
+  },
+  "moe_few_down_kernel<0, 2>": {
+   "vgprs": 120,
+   "scratch_bytes": 0,
+   "lds_bytes": 2048
+  },
+  "moe_few_down_kernel<0, 3>": {
+   "vgprs": 124,
+   "scratch_bytes": 0,
+   "lds_bytes": 2048
+  },
+  "moe_few_down_kernel<0, 4>": {
+   "vgprs": 124,
+   "scratch_bytes": 0,
+   "lds_bytes": 2048
+  },
+  "moe_few_down_kernel<1, 2>": {
+   "vgprs": 110,
+   "scratch_bytes": 0,
+   "lds_bytes": 2048
+  },
+  "moe_few_down_kernel<1, 3>": {
+   "vgprs": 114,
+   "scratch_bytes": 0,
+   "lds_bytes": 2048
+  },
+  "moe_few_down_kernel<1, 4>": {
+   "vgprs": 118,
+   "scratch_bytes": 0,
+   "lds_bytes": 2048
+  }
+ },
+ "cases": [
+  {
+   "kernel": "pair",
+   "layer": 0,
+   "type": "iq2_xxs",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00053,
+    "worst": 0.00097
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 2,
+   "type": "iq2_xxs",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00055,
+    "worst": 0.00099
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 1,
+   "type": "iq1_m",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00057,
+    "worst": 0.001
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 3,
+   "type": "iq2_xs",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00053,
+    "worst": 0.00092
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 4,
+   "type": "iq2_s",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00054,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 22,
+   "type": "iq2_s",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00058,
+    "worst": 0.001
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 5,
+   "type": "iq3_s",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00056,
+    "worst": 0.001
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 6,
+   "type": "iq3_s",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00051,
+    "worst": 0.0008
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 8,
+   "type": "iq3_xxs",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00059,
+    "worst": 0.001
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 9,
+   "type": "iq3_xxs",
+   "tokens": 33,
+   "error": {
+    "mean": 0.00057,
+    "worst": 0.001
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 0,
+   "type": "iq2_xxs",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00054,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 2,
+   "type": "iq2_xxs",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00057,
+    "worst": 0.0013
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 1,
+   "type": "iq1_m",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00057,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 3,
+   "type": "iq2_xs",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00055,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 4,
+   "type": "iq2_s",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00055,
+    "worst": 0.001
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 22,
+   "type": "iq2_s",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00054,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 5,
+   "type": "iq3_s",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00056,
+    "worst": 0.0012
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 6,
+   "type": "iq3_s",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00055,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 8,
+   "type": "iq3_xxs",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00057,
+    "worst": 0.0015
+   }
+  },
+  {
+   "kernel": "pair",
+   "layer": 9,
+   "type": "iq3_xxs",
+   "tokens": 515,
+   "error": {
+    "mean": 0.00056,
+    "worst": 0.0011
+   }
+  },
+  {
+   "kernel": "step",
+   "layer": 3,
+   "type": "ffn",
+   "tokens": 257,
+   "error": {
+    "mean": 0.00026,
+    "worst": 0.00037
+   },
+   "streams_error": {
+    "mean": 2.8e-08,
+    "worst": 4e-08
+   },
+   "injection_error": {
+    "mean": 0.00035,
+    "worst": 0.0014
+   }
+  },
+  {
+   "kernel": "step",
+   "layer": 12,
+   "type": "attn",
+   "tokens": 257,
+   "error": {
+    "mean": 0.00024,
+    "worst": 0.00034
+   },
+   "streams_error": {
+    "mean": 3e-08,
+    "worst": 4.7e-08
+   },
+   "injection_error": {
+    "mean": 0.00038,
+    "worst": 0.0012
+   }
+  },
+  {
+   "kernel": "step",
+   "layer": 33,
+   "type": "ffn",
+   "tokens": 257,
+   "error": {
+    "mean": 0.00033,
+    "worst": 0.00058
+   },
+   "streams_error": {
+    "mean": 2.9e-08,
+    "worst": 4.3e-08
+   },
+   "injection_error": {
+    "mean": 0.00043,
+    "worst": 0.0038
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 5,
+   "type": "iq3_s, iq3_s",
+   "tokens": 2,
+   "ties": 0,
+   "error": {
+    "mean": 8.1e-08,
+    "worst": 8.4e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 5,
+   "type": "iq3_s, iq3_s",
+   "tokens": 3,
+   "ties": 0,
+   "error": {
+    "mean": 7.9e-08,
+    "worst": 8.7e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 5,
+   "type": "iq3_s, iq3_s",
+   "tokens": 4,
+   "ties": 0,
+   "error": {
+    "mean": 7.9e-08,
+    "worst": 8.6e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 6,
+   "type": "iq3_s, iq3_s",
+   "tokens": 2,
+   "ties": 0,
+   "error": {
+    "mean": 8.2e-08,
+    "worst": 8.3e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 6,
+   "type": "iq3_s, iq3_s",
+   "tokens": 3,
+   "ties": 0,
+   "error": {
+    "mean": 7.7e-08,
+    "worst": 8.1e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 6,
+   "type": "iq3_s, iq3_s",
+   "tokens": 4,
+   "ties": 0,
+   "error": {
+    "mean": 8.1e-08,
+    "worst": 8.3e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 8,
+   "type": "iq3_xxs, iq3_s",
+   "tokens": 2,
+   "ties": 0,
+   "error": {
+    "mean": 7.8e-08,
+    "worst": 8.6e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 8,
+   "type": "iq3_xxs, iq3_s",
+   "tokens": 3,
+   "ties": 0,
+   "error": {
+    "mean": 8.6e-08,
+    "worst": 8.9e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 8,
+   "type": "iq3_xxs, iq3_s",
+   "tokens": 4,
+   "ties": 0,
+   "error": {
+    "mean": 8.5e-08,
+    "worst": 9.1e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 9,
+   "type": "iq3_xxs, iq3_s",
+   "tokens": 2,
+   "ties": 0,
+   "error": {
+    "mean": 8.4e-08,
+    "worst": 9e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 9,
+   "type": "iq3_xxs, iq3_s",
+   "tokens": 3,
+   "ties": 0,
+   "error": {
+    "mean": 8e-08,
+    "worst": 9.3e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 9,
+   "type": "iq3_xxs, iq3_s",
+   "tokens": 4,
+   "ties": 0,
+   "error": {
+    "mean": 8.4e-08,
+    "worst": 8.6e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 15,
+   "type": "iq3_s, iq3_xxs",
+   "tokens": 2,
+   "ties": 1,
+   "error": {
+    "mean": 8.3e-08,
+    "worst": 8.7e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 15,
+   "type": "iq3_s, iq3_xxs",
+   "tokens": 3,
+   "ties": 0,
+   "error": {
+    "mean": 8.4e-08,
+    "worst": 8.9e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 15,
+   "type": "iq3_s, iq3_xxs",
+   "tokens": 4,
+   "ties": 0,
+   "error": {
+    "mean": 8.4e-08,
+    "worst": 8.7e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 35,
+   "type": "iq3_s, iq3_xxs",
+   "tokens": 2,
+   "ties": 0,
+   "error": {
+    "mean": 8.3e-08,
+    "worst": 8.3e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 35,
+   "type": "iq3_s, iq3_xxs",
+   "tokens": 3,
+   "ties": 0,
+   "error": {
+    "mean": 8.7e-08,
+    "worst": 9.4e-08
+   }
+  },
+  {
+   "kernel": "few",
+   "layer": 35,
+   "type": "iq3_s, iq3_xxs",
+   "tokens": 4,
+   "ties": 1,
+   "error": {
+    "mean": 8.3e-08,
+    "worst": 8.7e-08
+   }
+  }
+ ]
+}

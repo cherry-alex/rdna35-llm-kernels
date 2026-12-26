@@ -1,0 +1,22 @@
+{
+ "variants": [
+  "base",
+  "all"
+ ],
+ "ubatch": [
+  2048,
+  2048
+ ],
+ "first": 3000,
+ "step": 4,
+ "points": 100,
+ "counted": 99,
+ "mean_nll": [
+  0.4319,
+  0.4471
+ ],
+ "nll_change": 0.0152,
+ "standard_error": 0.0145,
+ "identical": 0,
+ "same_first_choice": 98
+}

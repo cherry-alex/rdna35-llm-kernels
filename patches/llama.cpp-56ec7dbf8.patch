@@ -1,0 +1,79 @@
+diff --git a/ggml/src/ggml-cuda/fattn.cu b/ggml/src/ggml-cuda/fattn.cu
+--- a/ggml/src/ggml-cuda/fattn.cu
++++ b/ggml/src/ggml-cuda/fattn.cu
+@@ -1757,8 +1757,11 @@ static void ggml_cuda_fa_stage_probe(const ggml_tensor * dst, best_fattn_kernel
+                   ggml_cuda_fattn_kv_native_type(K), ggml_cuda_fattn_kv_native_type(V));
+ }
+ 
++bool ggml_cuda_fa_rdna35(ggml_backend_cuda_context & ctx, ggml_tensor * dst);   // fattn-rdna35.cu
++
+ void ggml_cuda_flash_attn_ext(ggml_backend_cuda_context & ctx, ggml_tensor * dst) {
+     ggml_cuda_set_device(ctx.device);
++    if (ggml_cuda_fa_rdna35(ctx, dst)) return;
+     if (ggml_cuda_flash_attn_ext_prefill_rdna4_applies(ggml_cuda_get_device(), dst)) {
+         ggml_cuda_flash_attn_ext_prefill_rdna4(ctx, dst);
+         return;
+diff --git a/ggml/src/ggml-cuda/mmb.cu b/ggml/src/ggml-cuda/mmb.cu
+--- a/ggml/src/ggml-cuda/mmb.cu
++++ b/ggml/src/ggml-cuda/mmb.cu
+@@ -6474,6 +6474,8 @@ __global__ void mmb_routed_exact_glu_kernel(
+ #endif
+ }
+ 
++#include "moe-pack.cuh"   // routed IQ3_S / IQ4_NL with weights decoded in registers
++
+ static void mmb_routed_exact_gemm_launch(const ggml_tensor * w, cudaStream_t stream,
+         const uint8_t * W, const size_t eb, const uint8_t * X, const float2 * Sx,
+         const int32_t * ids_src, const int32_t * ids_dst, const int32_t * bounds,
+@@ -7505,7 +7507,8 @@ bool ggml_cuda_mmb_supported_mmid(const ggml_tensor * src0, const ggml_tensor *
+     // The routed MMB path serves ONLY the exact per-32 INT8-WMMA types (IQ4_NL / IQ4_XS) on
+     // RDNA3/RDNA3_5.  Every other weight type keeps the stock routed MMQ path; the old divergent
+     // BF16-dequantising routed tile was removed once the exact path replaced it (r604, TODO #474).
+-    if (src0->type != GGML_TYPE_IQ4_NL && src0->type != GGML_TYPE_IQ4_XS) return false;
++    const bool pack = moe_pack_type_ok(src0->type);
++    if (!pack && src0->type != GGML_TYPE_IQ4_NL && src0->type != GGML_TYPE_IQ4_XS) return false;
+     const uintptr_t amask = src0->type == GGML_TYPE_IQ4_XS ? 7u : 3u;
+     if (src0->data != nullptr && ((uintptr_t) src0->data & amask) != 0u) return false;
+     if (src0->type == GGML_TYPE_IQ4_XS && ((size_t) src0->nb[2] & 7u) != 0u) return false;
+@@ -7518,7 +7521,8 @@ bool ggml_cuda_mmb_supported_mmid(const ggml_tensor * src0, const ggml_tensor *
+     if (src1->ne[1] != 1 && src1->ne[1] != n_used) return false;
+     if (dst->ne[0] != M || dst->ne[1] != n_used || dst->ne[2] != T || dst->ne[3] != 1) return false;
+     if (ids->nb[0] != sizeof(int32_t) || ids->ne[2] != 1 || ids->ne[3] != 1) return false;
+-    if (T < mmb_min_t() || n_used > 64 || (T * n_used) >> 16 >= 1024) return false;   // tile index must fit in 16 bits per expert
++    if (pack && E > 1023) return false;   // the expert index has 10 bits and all ones mark an empty tile
++    if (T < (pack ? moe_pack_min_t() : mmb_min_t()) || n_used > 64 || (T * n_used) >> 16 >= (pack ? 64 : 1024)) return false;   // tile index must fit in 16 bits per expert
+     return true;
+ }
+ 
+@@ -7964,7 +7968,9 @@ void ggml_cuda_mul_mat_id_mmb(ggml_backend_cuda_context & ctx, const ggml_tensor
+     const int cc = (dev >= 0 && dev < ggml_cuda_info().device_count) ? ggml_cuda_info().devices[dev].cc : 0;
+     const bool exact_gfx11 = GGML_CUDA_CC_IS_RDNA3(cc) &&
+         (src0->type == GGML_TYPE_IQ4_NL || src0->type == GGML_TYPE_IQ4_XS);
+-    if (!exact_gfx11) return;
++    const bool pack = GGML_CUDA_CC_IS_RDNA3(cc) && moe_pack_type_ok(src0->type) && !ggml_cuda_mmb_is_bf16_only(dst) &&
++        (l1_prs == nullptr || !exact_gfx11);   // the expert cache is used by the stock path; IQ3_S has none here and reads src0 directly
++    if (!exact_gfx11 && !pack) return;
+ 
+     ggml_cuda_pool_alloc<int32_t> ids_src1(ctx.pool(), n_rows);
+     ggml_cuda_pool_alloc<int32_t> ids_dst(ctx.pool(), n_rows);
+@@ -7981,6 +7987,12 @@ void ggml_cuda_mul_mat_id_mmb(ggml_backend_cuda_context & ctx, const ggml_tensor
+         E, T, n_used, ne11, BN, si1, sis1, /*write_inverse=*/false,
+         /*dst =*/ (float *) dst->data, (int) dst->ne[0],
+         (int64_t) (dst->nb[1] / sizeof(float)), (int64_t) (dst->nb[2] / sizeof(float)), stream);
++#if defined(GGML_USE_HIP)
++    if (pack) {
++        moe_pack_launch(ctx, src0, src1, (float *) dst->data, ids_src1.get(), ids_dst.get(), bounds.get(), n_rows, n_rows_x);
++        return;
++    }
++#endif
+     const int BN_SMALL = 32;
+     const int THRESH = mmb_routed_thresh();
+     const int nbig_max   = n_rows / BN + E + 1;
+@@ -8007,6 +8019,7 @@ void ggml_cuda_mul_mat_id_mmb(ggml_backend_cuda_context & ctx, const ggml_tensor
+ 
+ bool ggml_cuda_mmb_supported_glu(const ggml_tensor * gw, const ggml_tensor * uw, const ggml_tensor * src1, const ggml_tensor * ids, const ggml_tensor * glu) {
+     if (!mmb_enabled() || !mmb_routed_flag() || !mmb_glu() || !gw || !uw || !src1 || !ids || !glu) return false;
++    if (gw->type == GGML_TYPE_IQ3_S || src1->ne[2] < mmb_min_t()) return false;   // no fused form of the pack path
+         if (gw->type != uw->type) return false;
+     const bool wtype = mmb_wtype_ok_glu(gw->type);
+     if (!wtype) return false;

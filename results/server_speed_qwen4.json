@@ -1,0 +1,34 @@
+{
+ "base": [
+  {
+   "prefill 500": 434.76,
+   "prefill 2048": 556.85,
+   "decode": 30.06,
+   "prefill 12288": 515.84,
+   "decode after 12288": 41.35
+  },
+  {
+   "prefill 500": 418.17,
+   "prefill 2048": 542.16,
+   "decode": 29.98,
+   "prefill 12288": 508.92,
+   "decode after 12288": 35.43
+  }
+ ],
+ "all": [
+  {
+   "prefill 500": 568.09,
+   "prefill 2048": 670.22,
+   "decode": 30.19,
+   "prefill 12288": 624.48,
+   "decode after 12288": 45.26
+  },
+  {
+   "prefill 500": 585.7,
+   "prefill 2048": 667.09,
+   "decode": 30.21,
+   "prefill 12288": 627.13,
+   "decode after 12288": 46.6
+  }
+ ]
+}
