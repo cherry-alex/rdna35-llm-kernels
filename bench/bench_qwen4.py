@@ -8,7 +8,7 @@ a llama.cpp build unpacks the weights for the reference.
 
 pair    gate, up and SwiGLU of the experts for a prompt batch
 step    one hyper-connection step for a prompt batch: update of the 4 streams, norm, injection weights, mixed input of the next block
-few     the whole expert layer for 2 to 4 tokens.  Between its two launches the values are rounded to Q8.  A value that lies exactly between two
+few     the whole expert layer for 2 to 8 tokens.  Between its two launches the values are rounded to Q8.  A value that lies exactly between two
         steps may go either way; such ties are counted, and the second launch is compared with what the first one really wrote.
 """
 import argparse
@@ -55,7 +55,8 @@ def q8_block(x):
 
 
 def same_rounding(written, exact):
-    """The Q8 rows the kernel wrote, as fp64, and the number of ties it rounded the other way.  Any other difference is an error."""
+    """The Q8 rows the kernel wrote, as fp64, and the number of ties (values and row scales) it rounded the other way.  Any other
+    difference is an error."""
     raw, _ = q8_block(exact.float())
     mine, reference = written.view(-1, 36), raw.view(-1, 36)
     values = lambda b: b[:, 4:].contiguous().view(torch.int8).double()
@@ -63,9 +64,11 @@ def same_rounding(written, exact):
     different = values(mine) != values(reference)
     steps = exact.view(-1, 32) / (exact.view(-1, 32).abs().amax(-1, keepdim=True) / 127)
     tie = ((steps - steps.floor() - .5).abs() < 1e-4) & ((values(mine) - steps).abs() < .501)
-    if not bool((tie | ~different).all()) or not bool((scale(mine) == scale(reference)).all()):
+    largest, ours, theirs = exact.view(-1, 32).abs().amax(-1) / 127, scale(mine).view(-1), scale(reference).view(-1)
+    scale_tie = (((ours + theirs) / 2 - largest).abs() < 1e-6 * largest) & ((ours - theirs).abs() < 2e-3 * largest)   # halfway in fp16
+    if not bool((tie | ~different).all()) or not bool((scale_tie | (ours == theirs)).all()):
         raise SystemExit('FAILED: the values between the two launches differ by more than a tie')
-    return (values(mine) * scale(mine)).view(-1), int(different.sum())
+    return (values(mine) * scale(mine)).view(-1), int(different.sum()) + int((ours != theirs).sum())
 
 
 def expert_layers(weights, formats, names):
@@ -150,14 +153,15 @@ def check_few(module, weights, unpack):
     for (kind, _, down_kind), layer in expert_layers(weights, FEW_FORMATS, ('gate', 'up', 'down')):
         gate, up, down = (weights.raw(f'blk.{layer}.ffn_{n}_exps.weight') for n in ('gate', 'up', 'down'))
         expert = lambda w, k, e, rows, columns: unpack(k, w[len(w) // EXPERTS * e:len(w) // EXPERTS * (e + 1)], rows, columns)
-        for tokens in (2, 3, 4):
+        for tokens in range(2, 9):
+            halves = 2 if tokens > 4 else 1                               # 32 picks each
             raw, x = q8_block(torch.randn(tokens, WIDTH, device='cuda'))
             popular = torch.randperm(EXPERTS)[:12]                        # few enough that tokens share experts
             ids = torch.stack([popular[torch.randperm(12)[:PER_TOKEN]] for _ in range(tokens)]).int().cuda()
             share = torch.softmax(torch.randn(tokens, PER_TOKEN, device='cuda'), -1).contiguous()
-            hidden = torch.zeros(32 * 576 + 256, dtype=torch.uint8, device='cuda')
+            hidden = torch.zeros(halves * (32 * 576 + 256), dtype=torch.uint8, device='cuda')
             out = torch.zeros(tokens, WIDTH, device='cuda')
-            module.launch(f'moe_few_gate_up_kernel<{FEW_FORMATS.index(kind)}>', (16, 8 * tokens), 128, gate, up, raw, ids, share, hidden,
+            module.launch(f'moe_few_gate_up_kernel<{FEW_FORMATS.index(kind)}, {halves}>', (16, 8 * tokens), 128, gate, up, raw, ids, share, hidden,
                           I(tokens), I(PER_TOKEN), I(WIDTH // 32 * 36))
             module.launch(f'moe_few_down_kernel<{FEW_FORMATS.index(down_kind)}, {tokens}>', (64, 1), 128, down, hidden, out)
             want, ties = torch.zeros(tokens, WIDTH, device='cuda', dtype=torch.double), 0
@@ -185,7 +189,7 @@ def main():
     kernel = lambda name: (here.parent / 'kernels' / f'{name}-kernel.cuh').read_text(encoding='utf8')
     common = 'typedef unsigned long long uint64_t;\n' + (here / 'ggml_shim.h').read_text(encoding='utf8') + '\n' + grids(args.ggml_common) + '\n'
     pair = [f'moe_pair_gemm_kernel<{f}, {w}>' for f in range(len(PAIR_FORMATS)) for w in (1, 2, 3, 4)]
-    few = [f'moe_few_gate_up_kernel<{f}>' for f in (0, 1)] + [f'moe_few_down_kernel<{f}, {t}>' for f in (0, 1) for t in (2, 3, 4)]
+    few = [f'moe_few_gate_up_kernel<{f}, {h}>' for f in (0, 1) for h in (1, 2)] + [f'moe_few_down_kernel<{f}, {t}>' for f in (0, 1) for t in range(2, 9)]
     step = ['hc_cn_kernel<16>', 'hc_down_kernel', 'hc_gate_kernel']
     reading = Module(common + kernel('moe-pack') + kernel('moe-pair') + kernel('hc-read'),
                      ['moe_pair_act_kernel', 'moe_pair_desc_kernel', *pair, *step], args.arch)

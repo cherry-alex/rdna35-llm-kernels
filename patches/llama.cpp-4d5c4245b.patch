@@ -178,7 +178,7 @@ diff --git a/ggml/src/ggml-cuda/ggml-cuda-try-fuse.cu b/ggml/src/ggml-cuda/ggml-
          return n_norm_rows;
      }
  
-+    // Routed experts of a step with 2 to 4 tokens, from gate and up to the weighted sum (moe-few.cuh).
++    // Routed experts of a step with 2 to 8 tokens, from gate and up to the weighted sum (moe-few.cuh).
 +    if (const int n_moe_few = ggml_cuda_moe_few_try_fuse(*cuda_ctx, cgraph, i)) {
 +        return n_moe_few;
 +    }
@@ -413,7 +413,7 @@ diff --git a/ggml/src/ggml-cuda/mmvq-moe.cu b/ggml/src/ggml-cuda/mmvq-moe.cu
  GGML_CUDA_MMVQ_MOE_INSTANTIATE(GGML_TYPE_TQ2_0)
  #undef GGML_CUDA_MMVQ_MOE_INSTANTIATE
 +
-+#include "moe-few.cuh"   // 2 to 4 tokens: every distinct expert is read once
++#include "moe-few.cuh"   // 2 to 8 tokens: every distinct expert is read once
 diff --git a/ggml/src/ggml-cuda/ple-conv.cu b/ggml/src/ggml-cuda/ple-conv.cu
 --- a/ggml/src/ggml-cuda/ple-conv.cu
 +++ b/ggml/src/ggml-cuda/ple-conv.cu

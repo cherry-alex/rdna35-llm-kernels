@@ -145,8 +145,8 @@ own bench covers that.
 | Expert pair off and on, perplexity | change of the mean negative log-likelihood +0.0002 ± 0.0014 (36 chunks), +0.0041 ± 0.0038 (12 other chunks), +0.0036 ± 0.0026 (batches of 64) |
 | Hyper-connection step against fp64 on the real weights | 3e-04 on average, 2e-03 in the worst row, 3.8e-03 for the injection weights |
 | Hyper-connection step off and on, perplexity | -0.0007 ± 0.0013 (36 chunks), +0.0006 ± 0.0025 (batches of 256) |
-| Shared experts against fp64 on the real weights, 2 to 4 tokens | below 1e-07; 2 of 18 cases contain one value exactly between two Q8 steps that is rounded the other way |
-| Shared experts off and on, text fed 4 and 3 tokens at a time | +0.001 ± 0.011, -0.002 ± 0.002 |
+| Shared experts against fp64 on the real weights, 2 to 8 tokens | at most 1e-07; 2 of 42 cases contain one value or row scale exactly between two steps that is rounded the other way |
+| Shared experts off and on, text fed 4, 3 and 7 tokens at a time | +0.001 ± 0.011, -0.002 ± 0.002, +0.003 ± 0.005 |
 | Convolution off and on, 113 predictions | identical to the last digit |
 | Everything for long chats, three pieces of 8192 tokens | mean negative log-likelihood 0.8737 before and after |
 | Block lists written directly, compared inside the engine with the old grouping | no difference in more than 600 steps |
@@ -216,6 +216,13 @@ These switches belong to the fork, not to this patch. Three of them are worth kn
 3. **Save a chat before opening another one.** Going back to a chat of 94000 tokens means reading it again, about three minutes. With
    `--slot-save-path` and `/slots/0?action=save` and `restore` it took 1.8 and 1.9 seconds and 1.1 GiB on disk.
 
+**Long reasoning at temperature 1:** `--spec-draft-n-max 5 --spec-draft-p-min 0.5 --spec-draft-sampling probabilistic` instead of the
+3 tokens above. The drafter then draws its guesses the way the answer is drawn instead of always taking its most likely token, and 72 % of
+the first guesses were accepted instead of 61 %. Eight reasoning texts of 400 tokens, same seeds: 29.7 tokens/s with 3 tokens and the
+kernel for 2 to 4 tokens, 32.8 with these settings and the kernel for 2 to 8. Single texts went from -3 % to +35 %, so expect about a
+tenth. In 250 short answers of random digits per setting, the digits came equally often within chance. A chat saved with one number of
+guesses cannot be restored with another.
+
 ## Which models it helps
 
 | Family | Reading: attention kernel | Reading: expert kernel (`IQ3_S` or `IQ4_NL` file) |
@@ -249,7 +256,7 @@ The conditions, for models that are not in the table:
 - **Experts:** a mixture-of-experts model with up to 1023 experts per layer whose expert weights are `IQ3_S` or `IQ4_NL`. It does nothing
   for models without experts, even in `IQ3_S`, and nothing for common formats such as `Q4_K_M`.
 - **Expert pair:** the same limit of 1023 experts, SwiGLU, weights in one of the six formats named above, batches from 33 tokens.
-- **Shared experts:** `IQ3_S` or `IQ3_XXS`, 2 to 4 tokens at once, 8 experts per token, and exactly the sizes of Qwen4 35B A3B (2048 and
+- **Shared experts:** `IQ3_S` or `IQ3_XXS`, 2 to 8 tokens at once, 8 experts per token, and exactly the sizes of Qwen4 35B A3B (2048 and
   512). In the file measured here it takes 34 of the 41 expert layers.
 - **The other Qwen4 kernels** need the operations of that architecture and do nothing for other models.
 
@@ -415,7 +422,7 @@ and launches it. The smaller files contain both.
 | `fattn-rdna35`, `fattn-rdna35-decode` | attention over a `q8_0` cache, reading and answering | nothing, `fattn-rdna35.cu` is a source file of its own |
 | `moe-pair` | Qwen4: gate, up and SwiGLU of the experts in one pass, reading | `mmb.cu` |
 | `hc-read` | Qwen4: hyper-connection step, reading | `mmb.cu` |
-| `moe-few` | Qwen4: experts shared by 2 to 4 tokens, answering | `mmvq-moe.cu` |
+| `moe-few` | Qwen4: experts shared by 2 to 8 tokens, answering | `mmvq-moe.cu` |
 | `ple-conv-tile` | Qwen4: convolution of the per-layer embeddings, reading | `ple-conv.cu` |
 | `fattn-qsa3-q4` | Qwen4: sparse attention over a `q4_0` cache, reading | `fattn-qsa3.cu` |
 | `indexer-topk-onepass` | Qwen4: which blocks to attend to, reading | `indexer-topk.cu` |

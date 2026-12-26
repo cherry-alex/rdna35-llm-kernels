@@ -1,6 +1,6 @@
 // Host side of moe-few-kernel.cuh for ggml-cuda (HIP build).  Included at the end of mmvq-moe.cu.
 //
-// GGML_CUDA_MOE_FEW=0         the routed experts of a 2 to 4 token step run through the per-token kernels
+// GGML_CUDA_MOE_FEW=0         the routed experts of a 2 to 8 token step run through the per-token kernels
 // GGML_CUDA_MOE_FEW_DEBUG=1   says once per reason why a layer was or was not taken
 #if defined(GGML_USE_HIP)
 #include "moe-few-kernel.cuh"
@@ -57,7 +57,7 @@ int ggml_cuda_moe_few_try_fuse(ggml_backend_cuda_context & ctx, const ggml_cgrap
     static const bool on    = [] { const char * e = getenv("GGML_CUDA_MOE_FEW"); return e == nullptr || atoi(e) != 0; }();
     static const bool debug = getenv("GGML_CUDA_MOE_FEW_DEBUG") != nullptr;
     const ggml_tensor * node = cgraph->nodes[i];
-    if (!on || node->op != GGML_OP_MUL_MAT_ID || node->ne[2] < 2 || node->ne[2] > 4 || i + 4 >= cgraph->n_nodes) {
+    if (!on || node->op != GGML_OP_MUL_MAT_ID || node->ne[2] < 2 || node->ne[2] > MF_TOKENS || i + 4 >= cgraph->n_nodes) {
         return 0;
     }
     ggml_moe_weighted_reduction_match match;
@@ -93,18 +93,29 @@ int ggml_cuda_moe_few_try_fuse(ggml_backend_cuda_context & ctx, const ggml_cgrap
         }
         xq = q;
     }
-    ggml_cuda_pool_alloc<uint8_t> y(ctx.pool(), MF_BYTES);
-    const auto gate_up = [&](auto f) {
-        moe_few_gate_up_kernel<decltype(f)::value><<<dim3(MF_M / 32, MF_USED * T), 128, 0, stream>>>((const uint8_t *) gate->src[0]->data,
+    ggml_cuda_pool_alloc<uint8_t> y(ctx.pool(), mf_bytes(mf_halves(T)));
+    const auto gate_up_h = [&](auto f, auto h) {
+        moe_few_gate_up_kernel<decltype(f)::value, decltype(h)::value><<<dim3(MF_M / 32, MF_USED * T), 128, 0, stream>>>((const uint8_t *) gate->src[0]->data,
                 (const uint8_t *) up->src[0]->data, (const uint8_t *) xq, (const int32_t *) ids->data, (const float *) match.weights->data, y.get(), T,
                 (int) (ids->nb[1] / sizeof(int32_t)), MF_K / QK8_1 * (int) sizeof(block_q8_1));
+    };
+    const auto gate_up = [&](auto f) {
+        mf_halves(T) == 1 ? gate_up_h(f, std::integral_constant<int, 1>{}) : gate_up_h(f, std::integral_constant<int, 2>{});
     };
     const auto down_t = [&](auto f, auto t) {
         moe_few_down_kernel<decltype(f)::value, decltype(t)::value><<<MF_K / 32, 128, 0, stream>>>((const uint8_t *) down->src[0]->data, y.get(),
                 (float *) match.dst->data);
     };
     const auto down_f = [&](auto f) {
-        T == 2 ? down_t(f, std::integral_constant<int, 2>{}) : T == 3 ? down_t(f, std::integral_constant<int, 3>{}) : down_t(f, std::integral_constant<int, 4>{});
+        switch (T) {
+            case 2: down_t(f, std::integral_constant<int, 2>{}); break;
+            case 3: down_t(f, std::integral_constant<int, 3>{}); break;
+            case 4: down_t(f, std::integral_constant<int, 4>{}); break;
+            case 5: down_t(f, std::integral_constant<int, 5>{}); break;
+            case 6: down_t(f, std::integral_constant<int, 6>{}); break;
+            case 7: down_t(f, std::integral_constant<int, 7>{}); break;
+            case 8: down_t(f, std::integral_constant<int, 8>{}); break;
+        }
     };
     moe_few_format(gate->src[0]->type) == 0 ? gate_up(std::integral_constant<int, 0>{}) : gate_up(std::integral_constant<int, 1>{});
     moe_few_format(down->src[0]->type) == 0 ? down_f(std::integral_constant<int, 0>{}) : down_f(std::integral_constant<int, 1>{});

@@ -54,11 +54,19 @@ Q8_1 copy for the next matrix. A kernel that leaves them out loses its gain to t
 
 ## Answers of Qwen4: read a shared expert once
 
-An answer step with speculative decoding checks 2 to 4 tokens, and each picks 8 of 256 experts. In 36 recorded launches with 4 tokens only
+An answer step with speculative decoding checks 2 to 8 tokens, and each picks 8 of 256 experts. In 36 recorded launches with 4 tokens only
 573 of 1152 picks were different experts, so about half of the weights were read twice or more: the stock kernel uses one wave per token and
 expert. The new one decodes every distinct expert once for all tokens that picked it. Microseconds per layer on real weights, old and new:
 243 and 205 for 2 tokens, 343 and 241 for 3, 434 and 270 for 4. With a single token there is nothing to share and the new kernel is slower
 (157 against 144), so it leaves that case alone.
+
+The first version stopped at 4 tokens, because the picks that share an expert were a mask in one wave32 register: 4 tokens of 8 picks. A
+whole check then jumped from 67 to 83 ms between 4 and 5 tokens. With a second register for 5 to 8 tokens it takes 73, 76 and 81 ms for 5,
+6 and 7 tokens instead of 83, 95 and 102. Microseconds per layer: 351, 366, 397 and 421 for 5 to 8 tokens; 2 to 4 are as fast as before.
+
+What a longer guess is worth depends on the text. On easy texts I first measured 11 %; on the reasoning that chat requests really produce,
+3 or 6 of the most likely tokens came out within 3 % of each other, computed from 2852 recorded steps. Drawing the guesses instead of taking the most likely token is
+what helped there, see the settings in the README.
 
 Lower register use (229 to 81 VGPRs) gave 7 % for the first of its two launches. Loading ahead of time gave nothing.
 
