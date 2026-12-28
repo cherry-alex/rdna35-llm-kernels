@@ -18,7 +18,7 @@ lot of RDNA work. All gains below are measured against that fork, not against th
   convolution in front of the per-layer embeddings.
 - **Answering:** when several tokens are checked at once, every expert they share is read only once.
 - **Long chats:** sparse attention that reads the packed `q4_0` cache directly, a block search that scans the scores once, cheaper block
-  scores for answers, and memory that stays flat up to 131072 tokens.
+  scores for answers, and buffers that stop growing with the chat, up to 196608 tokens.
 
 The [table of model families](#which-models-it-helps) shows where they apply. On Windows one command gets and builds everything, see
 [Build](#build).
@@ -109,10 +109,14 @@ Reading is 22 to 25 % faster at every depth. Single answers differ by up to 10 t
 only. I did not run the fork at 94000 tokens because of its memory use:
 
 - **Memory.** The fork unpacks the whole cache to fp16 for every batch, in buffers that grow each time. On this machine (32 GB for processor
-  and GPU together, the expert kernels on) a chat ran out of memory at about 83000 tokens. Now it reaches the limit of 131072 tokens, and in
+  and GPU together, the expert kernels on) a chat ran out of memory at about 83000 tokens. Now a chat of 166414 tokens
+  fits into a window of 196608: read at 554 tokens/s, 500 tokens of an answer at 32.3 (one run, up to 5 drawn guesses, `GPU_RESOURCE_CACHE_SIZE=0`). In
   eight identical rounds at 94000 tokens (restore the chat, read 2048, answer 128) the use of memory did not grow.
 - **What did it.** Finding the blocks to attend to fell from 354 to 165 ms per 2048 tokens at a depth of 122000. Reading the packed cache
   directly took that depth from 461 to 490 tokens/s and saves about 460 MiB. Block scores for an answer step fell from 5.7 to 2.3 ms.
+- **Past 131072 tokens.** The block search in one scan used to stop there and handed over to the one of the fork, whose buffers grow with
+  the chat. Now it goes up to 196608. At 185000 tokens that saves 1.1 GiB at the same speed (483 and 486 tokens/s). At 133000, 150000 and
+  185000 tokens both gave the same 48 words, with log-probabilities equal to four digits.
 
 ## Correctness
 
@@ -215,6 +219,12 @@ These switches belong to the fork, not to this patch. Three of them are worth kn
    tokens gave a mean negative log-likelihood of 0.8765 with it and 0.8788 with dense attention, so it was not worse.
 3. **Save a chat before opening another one.** Going back to a chat of 94000 tokens means reading it again, about three minutes. With
    `--slot-save-path` and `/slots/0?action=save` and `restore` it took 1.8 and 1.9 seconds and 1.1 GiB on disk.
+
+**On a processor with built-in graphics: `GPU_RESOURCE_CACHE_SIZE=0`.** This is a switch of AMD's runtime. It keeps freed GPU memory for
+itself, on such a chip up to an eighth of all memory by default. Without that the server used 1.0 GiB less, and reading stayed the same
+within 3 % (557 and 651 instead of 571 and 649 tokens/s). Measured on Windows only.
+
+For chats longer than 131072 tokens set `-c 196608`. The larger window takes about 0.7 GiB more.
 
 **Long reasoning at temperature 1:** `--spec-draft-n-max 5 --spec-draft-p-min 0.5 --spec-draft-sampling probabilistic` instead of the
 3 tokens above. The drafter then draws its guesses the way the answer is drawn instead of always taking its most likely token, and 72 % of

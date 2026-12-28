@@ -1,7 +1,7 @@
 // Block selection of Qwen4's sparse attention for prompt batches (HIP build).  Included by indexer-topk.cu.
 //
 // The radix passes of indexer-topk.cu read every row of scores from memory five times: four passes and the gather.  Here one
-// workgroup of 512 threads owns a row and keeps its keys in registers (TILES * 4 per thread, up to 32768 blocks), so the scores
+// workgroup of 512 threads owns a row and keeps its keys in registers (TILES * 4 per thread, up to 49152 blocks), so the scores
 // are read once and the passes only touch shared memory.  The same cells are selected.  Only their order differs: here the ids
 // ascend, there the cells above the threshold come first and the cells at the threshold after them.
 //
@@ -153,7 +153,7 @@ static bool indexer_topk_onepass_run(
         ggml_cuda_pool & pool, const float * score, const int * cell_blk, const indexer_topk_extra extra, int * dst,
         int n_cells, int nrows, int n_blocks, int k, int r, cudaStream_t stream) {
     static const bool on = []() { const char * e = getenv("GGML_QSA_TOPK_ONEPASS"); return e == nullptr || atoi(e) != 0; }();
-    if (!on || nrows < 128 || n_blocks > 32768 || r > 8 || n_cells < k || extra.cell_pos == nullptr ||
+    if (!on || nrows < 128 || n_blocks > 49152 || r > 8 || n_cells < k || extra.cell_pos == nullptr ||
             extra.q_col != nullptr || extra.q_pos == nullptr) {
         return false;
     }
@@ -170,8 +170,10 @@ static bool indexer_topk_onepass_run(
         indexer_topk_onepass<4> <<<nrows, 512, 0, stream>>>(score, extra, dst, n_cells, nrows, n_blocks, k, r, reg.get());
     } else if (n_blocks <= 16384) {
         indexer_topk_onepass<8> <<<nrows, 512, 0, stream>>>(score, extra, dst, n_cells, nrows, n_blocks, k, r, reg.get());
-    } else {
+    } else if (n_blocks <= 32768) {
         indexer_topk_onepass<16><<<nrows, 512, 0, stream>>>(score, extra, dst, n_cells, nrows, n_blocks, k, r, reg.get());
+    } else {
+        indexer_topk_onepass<24><<<nrows, 512, 0, stream>>>(score, extra, dst, n_cells, nrows, n_blocks, k, r, reg.get());
     }
     CUDA_CHECK(cudaGetLastError());
     return true;

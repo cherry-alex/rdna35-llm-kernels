@@ -101,6 +101,14 @@ The work that grows with the length of the chat, and could be saved, was in find
 6. **Give mapped pages back.** The per-layer table of the model (about 20 GiB) is mapped from disk. Pages that were read once stayed in the
    working set, 6 to 8 GiB, until other allocations failed. The engine now releases them after 256 MiB, and the minimum of free memory rose
    by about 1.2 GiB.
+7. **A limit of one kernel can look like a leak.** Past 131072 tokens the memory suddenly grew by about a gigabyte. The scan of point 2 held at
+   most 32768 blocks of 4 tokens and handed longer chats to the old search, which takes buffers of 137 to 200 MiB, each a little larger
+   than the last (see point 5). 96 instead of 64 key registers per thread are enough for 196608 tokens. My first explanation, larger
+   buffers in the attention, was a guess and wrong; a log line for every large allocation with the name of the operation showed the cause.
+8. **The runtime has a cache of its own.** All allocations of the engine added up to 17.3 GiB, the driver reported 19.3. AMD's runtime
+   keeps freed memory, on a chip with shared memory up to an eighth of all of it
+   ([palsettings.cpp](https://github.com/ROCm/rocm-systems/blob/develop/projects/clr/rocclr/device/pal/palsettings.cpp)).
+   `GPU_RESOURCE_CACHE_SIZE=0` gave 1.0 GiB back.
 
 ## A picture that made the server read everything again
 
