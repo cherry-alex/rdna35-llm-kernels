@@ -439,7 +439,8 @@ and launches it. The smaller files contain both.
 | `indexer-score-butterfly` | Qwen4: block scores, answering | `indexer-score.cu` |
 
 - `patches/`: the lines that connect them to the fork. The one for `4d5c4245b` also contains the fix for the crash of Qwen4 on Windows, the
-  block lists, the release of table pages and a fix for the server: a picture in a chat could make it read the whole chat again
+  block lists, the release of table pages, a fix for the server (a picture in a chat could make it read the whole chat again) and one for
+  `LLAMA_MTP_INGEST_TAIL` (the drafter could refuse a long prompt once and read it again)
 - `bench/`: the checks above
 - `results/`: raw numbers behind the tables
 - `docs/NOTES.md`: what helped, what did not, and why
